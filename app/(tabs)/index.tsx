@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Pressable,
   Dimensions,
+  Animated,
 } from 'react-native';
 import { format } from 'date-fns';
 import * as Haptics from 'expo-haptics';
@@ -26,6 +27,11 @@ export default function HomeScreen() {
   const yesterdayRecord = getYesterdayRecord();
   const isCheckedIn = !!todayRecord;
   const canCheck = canCheckIn();
+
+  // Animation values
+  const scaleAnim = useRef(new Animated.Value(1)).current;
+  const rippleAnim = useRef(new Animated.Value(0)).current;
+  const rippleOpacity = useRef(new Animated.Value(0)).current;
 
   // Load stored data
   useEffect(() => {
@@ -85,6 +91,37 @@ export default function HomeScreen() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     
+    // Animate: scale down then bounce back + ripple effect
+    Animated.sequence([
+      Animated.timing(scaleAnim, {
+        toValue: 0.9,
+        duration: 100,
+        useNativeDriver: true,
+      }),
+      Animated.spring(scaleAnim, {
+        toValue: 1,
+        friction: 3,
+        tension: 200,
+        useNativeDriver: true,
+      }),
+    ]).start();
+    
+    // Ripple expanding effect
+    rippleAnim.setValue(0);
+    rippleOpacity.setValue(0.6);
+    Animated.parallel([
+      Animated.timing(rippleAnim, {
+        toValue: 1,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+      Animated.timing(rippleOpacity, {
+        toValue: 0,
+        duration: 600,
+        useNativeDriver: true,
+      }),
+    ]).start();
+    
     // Perform check-in
     checkIn();
   };
@@ -110,17 +147,38 @@ export default function HomeScreen() {
         <Pressable
           onPress={handleCheckIn}
           disabled={!canCheck}
-          style={({ pressed }) => [
-            {
-              width: BALL_SIZE,
-              height: BALL_SIZE,
-              alignItems: 'center',
-              justifyContent: 'center',
-            },
-            pressed && canCheck && !isCheckedIn && styles.ballPressed,
-          ]}
+          style={{
+            width: BALL_SIZE,
+            height: BALL_SIZE,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
         >
-          <CrystalBall size={BALL_SIZE} color={currentColor} isCheckedIn={isCheckedIn} />
+          {/* Ripple effect */}
+          <Animated.View
+            style={[
+              styles.ripple,
+              {
+                width: BALL_SIZE,
+                height: BALL_SIZE,
+                borderRadius: BALL_SIZE / 2,
+                borderColor: currentColor,
+                opacity: rippleOpacity,
+                transform: [
+                  {
+                    scale: rippleAnim.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0.85, 1.5],
+                    }),
+                  },
+                ],
+              },
+            ]}
+          />
+          
+          <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
+            <CrystalBall size={BALL_SIZE} color={currentColor} isCheckedIn={isCheckedIn} />
+          </Animated.View>
           
           {/* Ball text overlay */}
           <View style={[styles.ballTextOverlay, { width: BALL_SIZE, height: BALL_SIZE }]}>
@@ -185,7 +243,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: '#FFFFFF',
     marginBottom: 20,
-    fontWeight: '300',
+    fontWeight: 'bold',
     letterSpacing: 2,
   },
   ballPressable: {
@@ -194,6 +252,10 @@ const styles = StyleSheet.create({
   },
   ballPressed: {
     transform: [{ scale: 0.95 }],
+  },
+  ripple: {
+    position: 'absolute',
+    borderWidth: 3,
   },
   ballTextOverlay: {
     position: 'absolute',
@@ -209,11 +271,11 @@ const styles = StyleSheet.create({
     textShadowRadius: 3,
   },
   ballMainTextChecked: {
-    color: '#CCCCCC',
+    color: '#FFFFFF',
   },
   ballSubText: {
     fontSize: 14,
-    color: '#AAAAAA',
+    color: '#FFFFFF',
     marginTop: 8,
   },
   checkedTimeText: {

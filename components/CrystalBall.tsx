@@ -84,35 +84,7 @@ export const CrystalBall: React.FC<CrystalBallProps> = ({ size, color, isChecked
             transform: [{ scale: pulseAnim }],
           },
         ]}
-      >
-        {/* Highlight */}
-        <View
-          style={[
-            styles.highlight,
-            {
-              width: size * 0.3,
-              height: size * 0.3,
-              borderRadius: size * 0.15,
-              top: size * 0.1,
-              left: size * 0.15,
-            },
-          ]}
-        />
-        
-        {/* Small highlight */}
-        <View
-          style={[
-            styles.smallHighlight,
-            {
-              width: size * 0.1,
-              height: size * 0.1,
-              borderRadius: size * 0.05,
-              top: size * 0.35,
-              left: size * 0.08,
-            },
-          ]}
-        />
-      </Animated.View>
+      />
     </View>
   );
 };
@@ -132,13 +104,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 8,
-  },
-  highlight: {
-    position: 'absolute',
-    backgroundColor: 'rgba(255, 255, 255, 0.35)',
-  },
-  smallHighlight: {
-    position: 'absolute',
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
   },
 });
