@@ -7,17 +7,30 @@ export const COLORS = {
   
   // Valid check-in time gradient (20:00 -> next day 6:00)
   // Smooth transition from green to dark red
-  gradient: [
+//   gradient: [
+//     { hour: 20, color: '#4CAF50' },  // green
+//     { hour: 21, color: '#66BB6A' },
+//     { hour: 22, color: '#8BC34A' },  // light green
+//     { hour: 23, color: '#CDDC39' },  // yellow-green
+//     { hour: 24, color: '#FFC107' },  // orange-yellow
+//     { hour: 25, color: '#FF9800' },  // orange
+//     { hour: 26, color: '#FF5722' },  // deep orange
+//     { hour: 27, color: '#F44336' },  // red
+//     { hour: 28, color: '#C62828' },  // deep red
+//     { hour: 29, color: '#8B0000' },  // dark red
+//     { hour: 30, color: '#4A0000' },  // black-red
+//   ],
+   gradient: [
     { hour: 20, color: '#4CAF50' },  // green
-    { hour: 21, color: '#66BB6A' },
+    { hour: 21, color: '#4CAF50' },
     { hour: 22, color: '#8BC34A' },  // light green
-    { hour: 23, color: '#CDDC39' },  // yellow-green
-    { hour: 24, color: '#FFC107' },  // orange-yellow
-    { hour: 25, color: '#FF9800' },  // orange
-    { hour: 26, color: '#FF5722' },  // deep orange
-    { hour: 27, color: '#F44336' },  // red
-    { hour: 28, color: '#C62828' },  // deep red
-    { hour: 29, color: '#8B0000' },  // dark red
+    { hour: 23, color: '#E6CF20' },  // yellow-green
+    { hour: 24, color: '#FF9800' },  // orange-yellow
+    { hour: 25, color: '#FF5722' },  // orange
+    { hour: 26, color: '#F44336' },  // deep orange
+    { hour: 27, color: '#C62828' },  // red
+    { hour: 28, color: '#8B0000' },  // deep red
+    { hour: 29, color: '#4A0000' },  // dark red
     { hour: 30, color: '#4A0000' },  // black-red
   ],
 };

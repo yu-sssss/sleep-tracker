@@ -120,11 +120,11 @@ const ChartPage = React.memo(({
       {stats.average > 0 && (
         <View style={[styles.averageLineContainer, { top: hoursToY(stats.average) }]}>
           <View style={styles.dashedLine}>
-            {Array.from({ length: 50 }).map((_, i) => <View key={i} style={styles.dash} />)}
+            {Array.from({ length: 50 }).map((_, i) => <View key={i} style={[styles.dash, { backgroundColor: getColorByHour(stats.average) }]} />)}
           </View>
           {showAverageLabel && (
-            <Text style={styles.averageLineLabel}>
-              {t('stats.average')} {formatHour(stats.average, nextDaySuffix)}
+            <Text style={[styles.averageLineLabel, { color: getColorByHour(stats.average) }]}>
+              {formatHour(stats.average, nextDaySuffix)}
             </Text>
           )}
         </View>
@@ -398,19 +398,19 @@ export default function StatsScreen() {
       <View style={styles.statsContainer}>
         <View style={styles.statItem}>
           <Text style={styles.statLabel}>{t('stats.averageSleep')}</Text>
-          <Text style={styles.statValue}>
+          <Text style={[styles.statValue, { color: getColorByHour(stats.average) }]}>
             {stats.average > 0 ? formatHour(stats.average, nextDaySuffix) : t('stats.noData')}
           </Text>
         </View>
         <View style={styles.statItem}>
           <Text style={styles.statLabel}>{t('stats.earliestSleep')}</Text>
-          <Text style={[styles.statValue, { color: '#4CAF50' }]}>
+          <Text style={[styles.statValue, { color: getColorByHour(stats.earliest) }]}>
             {stats.earliest > 0 ? formatHour(stats.earliest, nextDaySuffix) : t('stats.noData')}
           </Text>
         </View>
         <View style={styles.statItem}>
           <Text style={styles.statLabel}>{t('stats.latestSleep')}</Text>
-          <Text style={[styles.statValue, { color: '#F44336' }]}>
+          <Text style={[styles.statValue, { color: getColorByHour(stats.latest) }]}>
             {stats.latest > 0 ? formatHour(stats.latest, nextDaySuffix) : t('stats.noData')}
           </Text>
         </View>
@@ -543,7 +543,7 @@ const styles = StyleSheet.create({
   },
   averageLineLabel: {
     position: 'absolute',
-    right: 5,
+    right: -14,
     bottom: 3,
     fontSize: 10,
     color: '#888888',

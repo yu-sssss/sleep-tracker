@@ -254,15 +254,16 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.2)',
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
-    marginBottom: 0, // Reset margin to avoid affecting alignment
     position: 'absolute', // Ensure absolute positioning
     top: '50%', // Center vertically
-    transform: [{ translateY: -21 }], // Offset by half the font size
+    transform: [{ translateY: -26 }], // Offset by half the font size
   },
   ballSubText: {
     fontSize: 18,
     color: 'rgba(255, 255, 255, 0.7)',
     marginTop: '40%', // Further increased margin to avoid overlap with time
+    textShadowColor: 'rgba(0, 0, 0, 0.1)',
+    textShadowOffset: { width: 1, height: 1 },
   },
   infoCard: {
     flexDirection: 'row',
