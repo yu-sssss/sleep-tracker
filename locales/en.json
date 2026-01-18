@@ -9,8 +9,7 @@
     "loading": "Loading..."
   },
   "home": {
-    "checkIn": "Check In",
-    "sleeping": "Sleeping",
+    "checkIn": "Tap tp check in",
     "reCheckIn": "Tap to re-check in",
     "todayCheckIn": "Today's check-in",
     "yesterdayCheckIn": "Yesterday's check-in",
@@ -19,7 +18,9 @@
     "eveningMessage": "Night falls\nTime to start winding down 🌙",
     "lateEveningMessage": "It's getting late\nTime to get ready for bed 🌙",
     "midnightMessage": "It's very late\nStill not sleeping? 😴",
-    "lateNightMessage": "The night is deep\nGo to sleep now 💤"
+    "lateNightMessage": "The night is deep\nGo to sleep now 💤",
+    "veryLateMessage": "It's {{hour}} AM!!!\nAre you trying to die?! 🚨",
+    "dawnMessage": "The sun is up and you're still awake?\nCongrats on pulling an all-nighter 🤡"
   },
   "stats": {
     "month": "Month",

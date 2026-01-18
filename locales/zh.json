@@ -10,7 +10,6 @@
   },
   "home": {
     "checkIn": "打卡",
-    "sleeping": "睡眠中",
     "reCheckIn": "点击重新打卡",
     "todayCheckIn": "今日打卡",
     "yesterdayCheckIn": "昨日打卡",
@@ -19,7 +18,9 @@
     "eveningMessage": "夜幕降临\n可以开始准备休息了 🌙",
     "lateEveningMessage": "夜深了\n该准备睡觉啦 🌙",
     "midnightMessage": "已经很晚了\n还不睡觉吗？😴",
-    "lateNightMessage": "夜已深沉\n快去睡觉吧 💤"
+    "lateNightMessage": "夜已深沉\n快去睡觉吧 💤",
+    "veryLateMessage": "凌晨{{hour}}点了！！！\n你是不要命了吗？🚨",
+    "dawnMessage": "天都亮了还没睡？\n恭喜你成功通宵 🤡"
   },
   "stats": {
     "month": "月",

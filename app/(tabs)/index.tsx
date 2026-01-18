@@ -16,7 +16,7 @@ import { CrystalBall } from '@/components/CrystalBall';
 import { useTranslation } from '@/utils/i18n';
 
 const { width: screenWidth } = Dimensions.get('window');
-const BALL_SIZE = screenWidth * 0.6;
+const BALL_SIZE = screenWidth * 0.7; // Increased ball size from 0.6 to 0.7
 
 export default function HomeScreen() {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -128,21 +128,18 @@ export default function HomeScreen() {
 
   const hours = currentTime.getHours() + currentTime.getMinutes() / 60;
   const currentColor = getColorByHour(hours);
+  const messageKey = getTimeMessageKey();
+  const currentHour = currentTime.getHours();
 
   return (
     <View style={styles.container}>
-      {/* Top message */}
+      {/* Top motivational message */}
       <View style={styles.messageContainer}>
-        <Text style={styles.messageText}>{t(getTimeMessageKey())}</Text>
+        <Text style={styles.messageText}>{t(messageKey, { hour: currentHour })}</Text>
       </View>
 
       {/* Center crystal ball area */}
       <View style={styles.centerContainer}>
-        {/* Current time */}
-        <Text style={styles.timeText}>
-          {format(currentTime, 'HH:mm:ss')}
-        </Text>
-
         {/* Crystal ball - entire area is clickable */}
         <Pressable
           onPress={handleCheckIn}
@@ -181,37 +178,33 @@ export default function HomeScreen() {
           </Animated.View>
           
           {/* Ball text overlay */}
-          <View style={[styles.ballTextOverlay, { width: BALL_SIZE, height: BALL_SIZE }]}>
-            {canCheck ? (
-              <>
-                <Text style={[styles.ballMainText, isCheckedIn && styles.ballMainTextChecked]}>
-                  {isCheckedIn ? t('home.sleeping') : t('home.checkIn')}
-                </Text>
-                {isCheckedIn && (
-                  <Text style={styles.ballSubText}>{t('home.reCheckIn')}</Text>
-                )}
-              </>
-            ) : null}
+          <View style={[styles.ballTextOverlay, { width: BALL_SIZE, height: BALL_SIZE }]}> 
+            {/* Time inside ball */}
+            <Text style={styles.ballTimeText}>
+              {format(currentTime, 'HH:mm:ss')}
+            </Text>
+            {isCheckedIn && (
+              <Text style={styles.ballSubText}>{isCheckedIn?t('home.reCheckIn'):canCheck?t('home.checkIn'):''}</Text>
+            )}
           </View>
         </Pressable>
-
-        {/* Check-in time display */}
-        {isCheckedIn && (
-          <Text style={styles.checkedTimeText}>
-            {t('home.todayCheckIn')}: {todayRecord?.time}
-          </Text>
-        )}
       </View>
 
-      {/* Yesterday check-in time */}
-      <View style={styles.yesterdayContainer}>
-        {yesterdayRecord ? (
-          <Text style={styles.yesterdayText}>
-            {t('home.yesterdayCheckIn')}: {yesterdayRecord.time}
+      {/* Bottom info card */}
+      <View style={styles.infoCard}>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>{t('common.today')}</Text>
+          <Text style={styles.infoValue}>
+            {isCheckedIn ? todayRecord?.time.slice(0, 5) : '--:--'}
           </Text>
-        ) : (
-          <Text style={styles.yesterdayText}>{t('home.noCheckInYesterday')}</Text>
-        )}
+        </View>
+        <View style={styles.infoDivider} />
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>{t('common.yesterday')}</Text>
+          <Text style={styles.infoValue}>
+            {yesterdayRecord ? yesterdayRecord.time.slice(0, 5) : '--:--'}
+          </Text>
+        </View>
       </View>
     </View>
   );
@@ -225,33 +218,22 @@ const styles = StyleSheet.create({
   },
   messageContainer: {
     paddingHorizontal: 30,
-    paddingVertical: 20,
     alignItems: 'center',
+    position: 'absolute',
+    top: 180,
+    left: 0,
+    right: 0,
   },
   messageText: {
     fontSize: 18,
-    color: '#E0E0E0',
+    color: 'rgba(255, 255, 255, 0.6)',
     textAlign: 'center',
-    lineHeight: 28,
+    lineHeight: 24,
   },
   centerContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  timeText: {
-    fontSize: 24,
-    color: '#FFFFFF',
-    marginBottom: 20,
-    fontWeight: 'bold',
-    letterSpacing: 2,
-  },
-  ballPressable: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ballPressed: {
-    transform: [{ scale: 0.95 }],
   },
   ripple: {
     position: 'absolute',
@@ -261,34 +243,56 @@ const styles = StyleSheet.create({
     position: 'absolute',
     alignItems: 'center',
     justifyContent: 'center',
+    top: '50%', // Adjust to center vertically
+    transform: [{ translateY: -BALL_SIZE / 2 }], // Offset by half the ball size
   },
-  ballMainText: {
-    fontSize: 28,
-    fontWeight: 'bold',
+  ballTimeText: {
+    fontSize: 42,
+    fontWeight: '600',
     color: '#FFFFFF',
-    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    letterSpacing: 2,
+    textShadowColor: 'rgba(0, 0, 0, 0.2)',
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
-  },
-  ballMainTextChecked: {
-    color: '#FFFFFF',
+    marginBottom: 0, // Reset margin to avoid affecting alignment
+    position: 'absolute', // Ensure absolute positioning
+    top: '50%', // Center vertically
+    transform: [{ translateY: -21 }], // Offset by half the font size
   },
   ballSubText: {
-    fontSize: 14,
-    color: '#FFFFFF',
-    marginTop: 8,
+    fontSize: 18,
+    color: 'rgba(255, 255, 255, 0.7)',
+    marginTop: '40%', // Further increased margin to avoid overlap with time
   },
-  checkedTimeText: {
-    fontSize: 16,
-    color: '#4CAF50',
-    marginTop: 20,
+  infoCard: {
+    flexDirection: 'row',
+    backgroundColor: '#1B2838',
+    marginHorizontal: 40,
+    marginBottom: 50,
+    borderRadius: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    position: 'absolute',
+    bottom: 20,
+    left: 0,
+    right: 0,
   },
-  yesterdayContainer: {
-    paddingBottom: 40,
+  infoRow: {
+    flex: 1,
     alignItems: 'center',
   },
-  yesterdayText: {
-    fontSize: 14,
+  infoDivider: {
+    width: 1,
+    backgroundColor: '#2C3E50',
+  },
+  infoLabel: {
+    fontSize: 12,
     color: '#888888',
+    marginBottom: 4,
+  },
+  infoValue: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
 });

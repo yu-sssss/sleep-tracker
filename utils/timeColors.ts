@@ -112,8 +112,12 @@ export const getTimeMessageKey = (): string => {
     return 'home.lateEveningMessage';
   } else if (hours >= 23 || hours < 1) {
     return 'home.midnightMessage';
-  } else {
+  } else if (hours >= 1 && hours < 2) {
     return 'home.lateNightMessage';
+  } else if (hours >= 2 && hours < 5) {
+    return 'home.veryLateMessage';
+  } else {
+    return 'home.dawnMessage';
   }
 };
 
