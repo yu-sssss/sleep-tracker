@@ -1,0 +1,67 @@
+{
+  "common": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "thisWeek": "本周",
+    "cancel": "取消",
+    "confirm": "确认",
+    "save": "保存",
+    "loading": "加载中..."
+  },
+  "home": {
+    "checkIn": "打卡",
+    "sleeping": "睡眠中",
+    "reCheckIn": "点击重新打卡",
+    "todayCheckIn": "今日打卡",
+    "yesterdayCheckIn": "昨日打卡",
+    "noCheckInYesterday": "昨日未打卡",
+    "daytimeMessage": "珍惜白天的每一分钟\n专注当下，晚上早点休息 🌞",
+    "eveningMessage": "夜幕降临\n可以开始准备休息了 🌙",
+    "lateEveningMessage": "夜深了\n该准备睡觉啦 🌙",
+    "midnightMessage": "已经很晚了\n还不睡觉吗？😴",
+    "lateNightMessage": "夜已深沉\n快去睡觉吧 💤"
+  },
+  "stats": {
+    "month": "月",
+    "week": "周",
+    "monthView": "月视图",
+    "weekView": "周视图",
+    "averageSleep": "平均入睡",
+    "earliestSleep": "最早入睡",
+    "latestSleep": "最晚入睡",
+    "average": "平均",
+    "nextDay": "(次日)",
+    "noData": "--:--"
+  },
+  "settings": {
+    "title": "设置",
+    "profile": "个人资料",
+    "login": "登录",
+    "logout": "退出登录",
+    "logoutConfirm": "确定要退出登录吗？",
+    "notLoggedIn": "未登录",
+    "tapToLogin": "点击登录",
+    "language": "语言",
+    "languageSystem": "跟随系统",
+    "languageEnglish": "English",
+    "languageChinese": "中文",
+    "about": "关于",
+    "version": "版本",
+    "clearData": "清除数据",
+    "clearDataConfirm": "确定要清除所有数据吗？此操作不可撤销。"
+  },
+  "weekdays": {
+    "mon": "周一",
+    "tue": "周二",
+    "wed": "周三",
+    "thu": "周四",
+    "fri": "周五",
+    "sat": "周六",
+    "sun": "周日"
+  },
+  "tabs": {
+    "home": "首页",
+    "stats": "统计",
+    "settings": "设置"
+  }
+}

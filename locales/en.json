@@ -1,0 +1,67 @@
+{
+  "common": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This Week",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "loading": "Loading..."
+  },
+  "home": {
+    "checkIn": "Check In",
+    "sleeping": "Sleeping",
+    "reCheckIn": "Tap to re-check in",
+    "todayCheckIn": "Today's check-in",
+    "yesterdayCheckIn": "Yesterday's check-in",
+    "noCheckInYesterday": "No check-in yesterday",
+    "daytimeMessage": "Cherish every minute of the day\nStay focused, rest early tonight 🌞",
+    "eveningMessage": "Night falls\nTime to start winding down 🌙",
+    "lateEveningMessage": "It's getting late\nTime to get ready for bed 🌙",
+    "midnightMessage": "It's very late\nStill not sleeping? 😴",
+    "lateNightMessage": "The night is deep\nGo to sleep now 💤"
+  },
+  "stats": {
+    "month": "Month",
+    "week": "Week",
+    "monthView": "Month",
+    "weekView": "Week",
+    "averageSleep": "Average",
+    "earliestSleep": "Earliest",
+    "latestSleep": "Latest",
+    "average": "Avg",
+    "nextDay": "(next day)",
+    "noData": "--:--"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "login": "Login",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "notLoggedIn": "Not logged in",
+    "tapToLogin": "Tap to login",
+    "language": "Language",
+    "languageSystem": "System",
+    "languageEnglish": "English",
+    "languageChinese": "中文",
+    "about": "About",
+    "version": "Version",
+    "clearData": "Clear Data",
+    "clearDataConfirm": "Are you sure you want to clear all data? This action cannot be undone."
+  },
+  "weekdays": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "tabs": {
+    "home": "Home",
+    "stats": "Stats",
+    "settings": "Settings"
+  }
+}
