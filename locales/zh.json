@@ -9,6 +9,7 @@
     "loading": "加载中..."
   },
   "home": {
+    "waitToCheckIn": "还没到打卡时间",
     "checkIn": "打卡",
     "reCheckIn": "点击重新打卡",
     "todayCheckIn": "今日打卡",

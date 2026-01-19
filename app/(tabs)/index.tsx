@@ -199,15 +199,13 @@ export default function HomeScreen() {
             <Text style={styles.ballTimeText}>
               {format(currentTime, "HH:mm:ss")}
             </Text>
-            {isCheckedIn && (
-              <Text style={styles.ballSubText}>
-                {isCheckedIn
-                  ? t("home.reCheckIn")
-                  : canCheck
-                    ? t("home.checkIn")
-                    : ""}
-              </Text>
-            )}
+            <Text style={styles.ballSubText}>
+              {isCheckedIn
+                ? t("home.reCheckIn")
+                : canCheck
+                  ? t("home.checkIn")
+                  : t("home.waitToCheckIn")}
+            </Text>
           </View>
         </Pressable>
       </View>

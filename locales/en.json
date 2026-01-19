@@ -9,6 +9,7 @@
     "loading": "Loading..."
   },
   "home": {
+    "waitToCheckIn": "Not time to check in yet",
     "checkIn": "Tap tp check in",
     "reCheckIn": "Tap to re-check in",
     "todayCheckIn": "Today's check-in",
