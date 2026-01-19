@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#1B2838",
     marginHorizontal: 40,
     marginBottom: 50,
-    borderRadius: 16,
+    borderRadius: 15,
     paddingVertical: 16,
     paddingHorizontal: 20,
     position: "absolute",

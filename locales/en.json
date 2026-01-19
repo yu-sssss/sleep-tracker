@@ -33,7 +33,9 @@
     "latestSleep": "Latest",
     "average": "Avg",
     "nextDay": "(next day)",
-    "noData": "--:--"
+    "noData": "--:--",
+    "early": "Early",
+    "late": "Late"
   },
   "settings": {
     "title": "Settings",

@@ -33,7 +33,9 @@
     "latestSleep": "最晚入睡",
     "average": "平均",
     "nextDay": "(次日)",
-    "noData": "--:--"
+    "noData": "--:--",
+    "early": "早",
+    "late": "晚"
   },
   "settings": {
     "title": "设置",
