@@ -888,8 +888,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   yearActivityContainer: {
-    marginTop: 30,
-    paddingHorizontal: 20,
+    marginTop: 10,
   },
   yearActivityHeader: {
     flexDirection: "row",
@@ -946,28 +945,31 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 6,
+    width: "100%",
+    justifyContent: "center",
   },
   monthLabelContainer: {
     width: 36,
     alignItems: "flex-start",
-    paddingLeft: 0,
+    paddingRight: 8,
   },
   monthLabel: {
     fontSize: 14,
     color: "#888888",
-    paddingRight: 6,
+    flexShrink: 0,
+    width: 36,
   },
-  monthLabelPlaceholder: {
-    width: 48,
-  },
+  monthLabelPlaceholder: {},
   activityRowCells: {
     flexDirection: "row",
+    justifyContent: "center",
+    flex: 1,
   },
   sectionSeparator: {
     height: 1,
     backgroundColor: "rgba(255,255,255,0.06)",
-    marginTop: 24,
-    marginBottom: 24,
+    marginTop: 16,
+    marginBottom: 16,
     marginHorizontal: 20,
   },
   activityCard: {
@@ -975,7 +977,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#1B2838",
     borderRadius: 15,
     paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingHorizontal: 20,
   },
   activityRow: {
     flexDirection: "row",
