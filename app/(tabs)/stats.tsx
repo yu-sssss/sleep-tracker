@@ -869,7 +869,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     paddingVertical: 30,
     paddingHorizontal: 20,
-    marginTop: 20,
+    marginTop: 10,
     backgroundColor: "#1B2838",
     marginHorizontal: 20,
     borderRadius: 15,
@@ -968,9 +968,8 @@ const styles = StyleSheet.create({
   sectionSeparator: {
     height: 1,
     backgroundColor: "rgba(255,255,255,0.06)",
-    marginTop: 16,
-    marginBottom: 16,
-    marginHorizontal: 20,
+    marginTop: 24,
+    marginBottom: 24,
   },
   activityCard: {
     marginHorizontal: 20,

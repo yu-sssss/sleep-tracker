@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
     textShadowRadius: 3,
     position: "absolute", // Ensure absolute positioning
     top: "50%", // Center vertically
-    transform: [{ translateY: "-50%" }], // Offset by half the font size
+    transform: [{ translateY: -21 }], // Offset by half the font size
   },
   ballSubText: {
     fontSize: 18,
