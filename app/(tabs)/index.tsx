@@ -261,10 +261,13 @@ const styles = StyleSheet.create({
   },
   ballTextOverlay: {
     position: "absolute",
+    left: 0,
+    top: 0,
+    width: BALL_SIZE,
+    height: BALL_SIZE,
     alignItems: "center",
     justifyContent: "center",
-    top: "50%", // Adjust to center vertically
-    transform: [{ translateY: -BALL_SIZE / 2 }], // Offset by half the ball size
+    paddingTop: 32,
   },
   ballTimeText: {
     fontSize: 42,
@@ -274,16 +277,15 @@ const styles = StyleSheet.create({
     textShadowColor: "rgba(0, 0, 0, 0.2)",
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
-    position: "absolute", // Ensure absolute positioning
-    top: "50%", // Center vertically
-    transform: [{ translateY: -21 }], // Offset by half the font size
+    alignSelf: "center",
+    marginBottom: 8,
   },
   ballSubText: {
     fontSize: 18,
     color: "rgba(255, 255, 255, 0.7)",
-    marginTop: "40%", // Further increased margin to avoid overlap with time
     textShadowColor: "rgba(0, 0, 0, 0.1)",
     textShadowOffset: { width: 1, height: 1 },
+    alignSelf: "center",
   },
   infoCard: {
     flexDirection: "row",
