@@ -597,7 +597,7 @@ const YearActivity = React.memo(
   }: YearActivityProps) => {
     const yearRecords = useMemo(
       () => getYearRecords(year),
-      [year, getYearRecords],
+      [year, getYearRecords, records],
     );
 
     // Create a map of date to color
