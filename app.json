@@ -18,7 +18,12 @@
       "bundleIdentifier": "com.sleeptracker.app",
       "infoPlist": {
         "CFBundleDisplayName": "Sleep Check-in",
-        "CFBundleLocalizations": ["en", "zh-Hans", "zh-Hant"]
+        "CFBundleLocalizations": ["en", "zh-Hans", "zh-Hant"],
+        "NSScreenTimeUsageDescription": "我们需要访问您的屏幕时间数据来帮助您更好地了解您的睡眠习惯。"
+      },
+      "entitlements": {
+        "com.apple.developer.family-controls": true,
+        "com.apple.security.application-groups": ["group.com.sleeptracker.app"]
       }
     },
     "android": {
@@ -35,10 +40,7 @@
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": [
-      "expo-router",
-      "expo-localization"
-    ],
+    "plugins": ["expo-router", "expo-localization"],
     "experiments": {
       "typedRoutes": true
     },

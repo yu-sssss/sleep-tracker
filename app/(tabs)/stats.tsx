@@ -1,6 +1,7 @@
 import { SleepRecord, timeToHours, useSleepStore } from "@/store/sleepStore";
 import { useLanguageStore, useTranslation } from "@/utils/i18n";
 import { COLORS, formatHour, getColorByHour } from "@/utils/timeColors";
+import { useFocusEffect } from "@react-navigation/native";
 import {
   addMonths,
   addWeeks,
@@ -17,8 +18,15 @@ import {
   subWeeks,
 } from "date-fns";
 import { enUS, zhCN } from "date-fns/locale";
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
+  Alert,
   Dimensions,
   Pressable,
   ScrollView,
@@ -214,8 +222,17 @@ export default function StatsScreen() {
   const { t } = useTranslation();
   const { currentLocale } = useLanguageStore();
 
-  const { records, getStatistics, loadFromStorage, getRecordsInRange } =
-    useSleepStore();
+  const {
+    records,
+    getStatistics,
+    loadFromStorage,
+    getRecordsInRange,
+    getScreenTime,
+    checkScreenTimeForDate,
+    setScreenTimeForDate,
+    screenTimeChecks,
+    updateRecord,
+  } = useSleepStore();
 
   // Get records for a specific year
   const getYearRecords = useCallback(
@@ -565,6 +582,11 @@ export default function StatsScreen() {
           records={records}
           getYearRecords={getYearRecords}
           changeYear={changeYear}
+          updateRecord={updateRecord}
+          getScreenTime={getScreenTime}
+          checkScreenTimeForDate={checkScreenTimeForDate}
+          setScreenTimeForDate={setScreenTimeForDate}
+          screenTimeChecks={screenTimeChecks}
           t={t}
           dateLocale={dateLocale}
           currentLocale={currentLocale}
@@ -580,42 +602,80 @@ interface YearActivityProps {
   records: Record<string, SleepRecord>;
   getYearRecords: (year: number) => SleepRecord[];
   changeYear: (direction: "prev" | "next") => void;
+  updateRecord: (date: string, time: string) => void;
+  getScreenTime: (date: string) => Promise<number | null>;
+  checkScreenTimeForDate: (
+    date: string,
+  ) => Promise<{ screenTime: number | null; showQuestionMark: boolean }>;
+  setScreenTimeForDate: (date: string, minutes: number) => void;
+  screenTimeChecks: Record<
+    string,
+    { screenTime: number | null; showQuestionMark: boolean }
+  >;
   t: (key: string) => string;
   dateLocale: typeof enUS | typeof zhCN;
   currentLocale: string;
 }
 
-const YearActivity = React.memo(
-  ({
-    year,
-    records,
-    getYearRecords,
-    changeYear,
-    t,
-    dateLocale,
-    currentLocale,
-  }: YearActivityProps) => {
-    const yearRecords = useMemo(
-      () => getYearRecords(year),
-      [year, getYearRecords, records],
-    );
+const YearActivity = ({
+  year,
+  records,
+  getYearRecords,
+  changeYear,
+  updateRecord,
+  getScreenTime,
+  checkScreenTimeForDate,
+  setScreenTimeForDate,
+  screenTimeChecks,
+  t,
+  dateLocale,
+  currentLocale,
+}: YearActivityProps) => {
+  const yearRecords = useMemo(
+    () => getYearRecords(year),
+    [year, getYearRecords, records],
+  );
 
-    // Create a map of date to color
-    const dateColorMap = useMemo(() => {
-      const map: Record<string, string> = {};
-      yearRecords.forEach((record) => {
-        const hours = timeToHours(record);
-        map[record.date] = getColorByHour(hours);
-      });
-      return map;
-    }, [yearRecords]);
+  // Create a map of date to color
+  const dateColorMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    yearRecords.forEach((record) => {
+      const hours = timeToHours(record);
+      map[record.date] = getColorByHour(hours);
+    });
+    return map;
+  }, [yearRecords]);
 
-    // Generate activity grid data; each row knows its month and whether it's the first row of that month
-    const activityGrid = useMemo(() => {
+  // Activity grid data state
+  const [activityGrid, setActivityGrid] = useState<
+    {
+      month: number;
+      showMonthLabel: boolean;
+      cells: {
+        date: string;
+        color: string;
+        showQuestionMark: boolean;
+        screenTime: number | null;
+      }[];
+    }[]
+  >([]);
+
+  // Load activity grid data asynchronously
+  const loadActivityGrid = useCallback(
+    async (
+      checkScreenTime: (
+        date: string,
+      ) => Promise<{ screenTime: number | null; showQuestionMark: boolean }>,
+    ) => {
       const grid: {
         month: number;
         showMonthLabel: boolean;
-        cells: { date: string; color: string }[];
+        cells: {
+          date: string;
+          color: string;
+          showQuestionMark: boolean;
+          screenTime: number | null;
+        }[];
       }[] = [];
 
       for (let month = 0; month < 12; month++) {
@@ -623,92 +683,164 @@ const YearActivity = React.memo(
         const rows = Math.ceil(daysInMonth / 10);
 
         for (let row = 0; row < rows; row++) {
-          const rowData: { date: string; color: string }[] = [];
+          const rowData: {
+            date: string;
+            color: string;
+            showQuestionMark: boolean;
+            screenTime: number | null;
+          }[] = [];
           for (let col = 0; col < 10; col++) {
             const day = row * 10 + col + 1;
             if (day <= daysInMonth) {
               const date = format(new Date(year, month, day), "yyyy-MM-dd");
               const color = dateColorMap[date] || "#333333"; // Gray for no data
-              rowData.push({ date, color });
+              const record = records[date];
+              let showQuestionMark = false;
+              let screenTime: number | null = null;
+              if (record) {
+                const result = await checkScreenTime(date);
+                screenTime = result.screenTime;
+                showQuestionMark = result.showQuestionMark;
+              }
+              rowData.push({ date, color, showQuestionMark, screenTime });
             } else {
-              rowData.push({ date: "", color: "transparent" });
+              rowData.push({
+                date: "",
+                color: "transparent",
+                showQuestionMark: false,
+                screenTime: null,
+              });
             }
           }
           grid.push({ month, showMonthLabel: row === 0, cells: rowData });
         }
       }
 
-      return grid;
-    }, [year, dateColorMap]);
+      setActivityGrid(grid);
+    },
+    [year, dateColorMap, records],
+  );
 
-    return (
-      <View style={styles.yearActivityContainer}>
-        {/* Header with year selector and color legend */}
-        <View style={styles.yearActivityHeader}>
-          <View style={styles.yearSelector}>
-            <Pressable onPress={() => changeYear("prev")}>
-              <Text style={styles.yearArrow}>‹</Text>
-            </Pressable>
-            <Text style={styles.yearText}>{year}</Text>
-            <Pressable onPress={() => changeYear("next")}>
-              <Text style={styles.yearArrow}>›</Text>
-            </Pressable>
-          </View>
-          <View style={styles.colorLegend}>
-            <Text style={styles.legendText}>{t("stats.early")}</Text>
-            <View style={styles.colorBlocksRow}>
-              {COLORS.gradient.map((item, index) => (
-                <View
-                  key={index}
-                  style={[styles.colorBlock, { backgroundColor: item.color }]}
-                />
-              ))}
-            </View>
-            <Text style={styles.legendText}>{t("stats.late")}</Text>
-          </View>
+  // Load activity grid when year changes or component focuses
+  useEffect(() => {
+    loadActivityGrid(checkScreenTimeForDate);
+  }, [year, loadActivityGrid, checkScreenTimeForDate]);
+
+  // Also load when the screen comes into focus
+  useFocusEffect(
+    useCallback(() => {
+      loadActivityGrid(checkScreenTimeForDate);
+    }, [loadActivityGrid, checkScreenTimeForDate]),
+  );
+
+  return (
+    <View style={styles.yearActivityContainer}>
+      {/* Header with year selector and color legend */}
+      <View style={styles.yearActivityHeader}>
+        <View style={styles.yearSelector}>
+          <Pressable onPress={() => changeYear("prev")}>
+            <Text style={styles.yearArrow}>‹</Text>
+          </Pressable>
+          <Text style={styles.yearText}>{year}</Text>
+          <Pressable onPress={() => changeYear("next")}>
+            <Text style={styles.yearArrow}>›</Text>
+          </Pressable>
         </View>
+        <View style={styles.colorLegend}>
+          <Text style={styles.legendText}>{t("stats.early")}</Text>
+          <View style={styles.colorBlocksRow}>
+            {COLORS.gradient.map((item, index) => (
+              <View
+                key={index}
+                style={[styles.colorBlock, { backgroundColor: item.color }]}
+              />
+            ))}
+          </View>
+          <Text style={styles.legendText}>{t("stats.late")}</Text>
+        </View>
+      </View>
 
-        {/* Activity Grid with month labels on the left */}
-        <View style={styles.activityGrid}>
-          {activityGrid.map((row, rowIndex) => (
-            <View key={rowIndex} style={styles.activityRowWithLabel}>
-              <View style={styles.monthLabelContainer}>
-                {row.showMonthLabel ? (
-                  <Text style={styles.monthLabel}>
-                    {currentLocale === "zh"
-                      ? format(new Date(year, row.month, 1), "M月", {
-                          locale: dateLocale,
-                        })
-                      : format(new Date(year, row.month, 1), "MMM", {
-                          locale: dateLocale,
-                        })}
-                  </Text>
-                ) : (
-                  <View style={styles.monthLabelPlaceholder} />
-                )}
-              </View>
-              <View style={styles.activityRowCells}>
-                {row.cells.map((cell, colIndex) => (
+      {/* Activity Grid with month labels on the left */}
+      <View style={styles.activityGrid}>
+        {activityGrid.map((row, rowIndex) => (
+          <View key={rowIndex} style={styles.activityRowWithLabel}>
+            <View style={styles.monthLabelContainer}>
+              {row.showMonthLabel ? (
+                <Text style={styles.monthLabel}>
+                  {currentLocale === "zh"
+                    ? format(new Date(year, row.month, 1), "M月", {
+                        locale: dateLocale,
+                      })
+                    : format(new Date(year, row.month, 1), "MMM", {
+                        locale: dateLocale,
+                      })}
+                </Text>
+              ) : (
+                <View style={styles.monthLabelPlaceholder} />
+              )}
+            </View>
+            <View style={styles.activityRowCells}>
+              {row.cells.map((cell, colIndex) => (
+                <View key={colIndex} style={styles.activityCellContainer}>
                   <View
-                    key={colIndex}
                     style={[
                       styles.activityCell,
                       { backgroundColor: cell.color },
                     ]}
                   />
-                ))}
-              </View>
+                  {cell.showQuestionMark && (
+                    <Pressable
+                      style={styles.questionMark}
+                      onPress={() => {
+                        const screenTimeStr = formatHour(cell.screenTime!, "");
+                        Alert.alert(
+                          t("stats.screenTimeDetected"),
+                          `${t("stats.latestScreenTime")}: ${screenTimeStr}\n${t("stats.updateSleepTime")}`,
+                          [
+                            { text: t("common.cancel"), style: "cancel" },
+                            {
+                              text: "1小时",
+                              onPress: () => {
+                                setScreenTimeForDate(cell.date, 60);
+                              },
+                            },
+                            {
+                              text: "2小时",
+                              onPress: () => {
+                                setScreenTimeForDate(cell.date, 120);
+                              },
+                            },
+                            {
+                              text: "3小时",
+                              onPress: () => {
+                                setScreenTimeForDate(cell.date, 180);
+                              },
+                            },
+                            {
+                              text: "4小时",
+                              onPress: () => {
+                                setScreenTimeForDate(cell.date, 240);
+                              },
+                            },
+                          ],
+                        );
+                      }}
+                    >
+                      <Text style={styles.questionMarkText}>?</Text>
+                    </Pressable>
+                  )}
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
+          </View>
+        ))}
       </View>
-    );
-  },
-);
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: "#0D1B2A",
     paddingTop: 60,
   },
@@ -987,5 +1119,24 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 3,
     marginHorizontal: 2,
+  },
+  activityCellContainer: {
+    position: "relative",
+  },
+  questionMark: {
+    position: "absolute",
+    top: -2,
+    right: -2,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: "#FF6B6B",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  questionMarkText: {
+    fontSize: 8,
+    color: "#FFFFFF",
+    fontWeight: "bold",
   },
 });

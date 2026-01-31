@@ -4,6 +4,7 @@
     "yesterday": "Yesterday",
     "thisWeek": "This Week",
     "cancel": "Cancel",
+    "yes": "Yes",
     "confirm": "Confirm",
     "save": "Save",
     "loading": "Loading..."
@@ -35,7 +36,10 @@
     "nextDay": "(next day)",
     "noData": "--:--",
     "early": "Early",
-    "late": "Late"
+    "late": "Late",
+    "screenTimeDetected": "Screen Time Detected",
+    "latestScreenTime": "Latest screen time",
+    "updateSleepTime": "Update sleep time to this?"
   },
   "settings": {
     "title": "Settings",

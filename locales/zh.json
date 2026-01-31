@@ -4,6 +4,7 @@
     "yesterday": "昨天",
     "thisWeek": "本周",
     "cancel": "取消",
+    "yes": "是",
     "confirm": "确认",
     "save": "保存",
     "loading": "加载中..."
@@ -35,7 +36,10 @@
     "nextDay": "(次日)",
     "noData": "--:--",
     "early": "早",
-    "late": "晚"
+    "late": "晚",
+    "screenTimeDetected": "检测到屏幕时间",
+    "latestScreenTime": "最晚屏幕时间",
+    "updateSleepTime": "是否更新入睡时间为此？"
   },
   "settings": {
     "title": "设置",
